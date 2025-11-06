@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(123deg, #669eea 0%, #764685 10900000%);
             min-height: 100vh;
             padding: 20px;
         }
@@ -61,6 +61,29 @@
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        .name-input-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
         }
 
         .question-box {
@@ -117,10 +140,22 @@
             color: white;
         }
 
+        .option-btn.film-3 {
+            border-color: #f03e3e;
+            background: linear-gradient(135deg, #ff6b6b, #f03e3e);
+            color: white;
+        }
+
+        .option-btn.film-4 {
+            border-color: #f59f00;
+            background: linear-gradient(135deg, #fcc419, #f59f00);
+            color: white; 
+        }
+
         .option-btn.pass {
             border-color: #ff922b;
-            background: linear-gradient(135deg, #ff922b, #fd7e14);
-            color: white;
+            background: #fff44f;
+            color: #333;
         }
 
         .progress-bar {
@@ -281,6 +316,21 @@
             margin-bottom: 10px;
         }
 
+        .category-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.7em;
+            margin-left: 8px;
+            background: rgba(255,255,255,0.2);
+        }
+
+        .user-name-highlight {
+            color: #ff6b6b;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
         @media (max-width: 768px) {
             .container {
                 margin: 10px;
@@ -309,12 +359,20 @@
         </div>
 
         <div class="content">
-            <!-- Başlangıç Ekranı -->
-            <div id="start-screen" class="screen active">
+            <!-- İsim Giriş Ekranı -->
+            <div id="name-screen" class="screen active">
                 <div class="text-center">
                     <h2>🎬 Hoş Geldiniz!</h2>
-                    <p class="mb-4">Size 5 soru soracağım. Her soruda iki film arasında seçim yapın veya bilmiyorsanız pas geçin.</p>
-                    <button id="start-btn" class="btn btn-primary">Teste Başla 🌟</button>
+                    <p class="mb-4">Size 5 soru soracağım. Her soruda dört film arasında seçim yapın veya bilmiyorsanız pas geçin.</p>
+                    
+                    <div class="name-input-container">
+                        <label for="user-name" style="display: block; margin-bottom: 10px; font-weight: bold; color: #333;">
+                            Lütfen isminizi girin:
+                        </label>
+                        <input type="text" id="user-name" class="name-input" placeholder="İsminiz..." maxlength="20">
+                    </div>
+                    
+                    <button id="name-submit-btn" class="btn btn-primary">Teste Başla 🌟</button>
                 </div>
             </div>
 
@@ -328,14 +386,26 @@
                         <button class="option-btn film-1" data-choice="1">
                             <span class="emoji">🌸</span>
                             <span id="film1-text">Film 1</span>
+                            <span class="category-badge" id="category1-text">Kategori</span>
                         </button>
                         <button class="option-btn film-2" data-choice="2">
                             <span class="emoji">✨</span>
                             <span id="film2-text">Film 2</span>
+                            <span class="category-badge" id="category2-text">Kategori</span>
                         </button>
-                        <button class="option-btn pass" data-choice="3">
+                        <button class="option-btn film-3" data-choice="3">
+                            <span class="emoji">💫</span>
+                            <span id="film3-text">Film 3</span>
+                            <span class="category-badge" id="category3-text">Kategori</span>
+                        </button>
+                        <button class="option-btn film-4" data-choice="4">
+                            <span class="emoji">🎗</span>
+                            <span id="film4-text">Film 4</span>
+                            <span class="category-badge" id="category4-text">Kategori</span>
+                        </button>
+                        <button class="option-btn pass" data-choice="pass">
                             <span class="emoji">🚫</span>
-                            Pas Geç (İkisini de bilmiyorum)
+                            Pas Geç (Hiçbirini bilmiyorum)
                         </button>
                     </div>
 
@@ -349,7 +419,7 @@
             <div id="result-screen" class="screen">
                 <div class="text-center mb-4">
                     <h2>🎉 Test Sonuçları</h2>
-                    <p>Film tercihlerinize göre kişilik analiziniz:</p>
+                    <p><span id="user-name-greeting" class="user-name-highlight"></span>, film tercihlerinize göre kişilik analiziniz:</p>
                 </div>
 
                 <div class="stats">
@@ -368,13 +438,13 @@
                 </div>
 
                 <div class="personality-result">
-                    <h2>💎 Kişilik Analiziniz</h2>
+                    <h2>💎 <span id="user-name-personality" class="user-name-highlight"></span>'nin Kişilik Analizi</h2>
                     <div class="personality-text" id="personality-text">
                         Analiz hesaplanıyor...
                     </div>
                 </div>
 
-                <h3>🏆 En Çok Sevdiğiniz Filmler</h3>
+                <h3>🏆 <span id="user-name-categories" class="user-name-highlight"></span>'nin En Çok Sevdiği Film Kategorileri</h3>
                 <div class="results-grid" id="results-grid">
                     <!-- Sonuçlar buraya eklenecek -->
                 </div>
@@ -391,101 +461,203 @@
     </div>
 
     <script>
-        // Film veritabanı
-        const films = [
-            // Klasikler
-            "Eşkıya", "Hababam Sınıfı", "Selvi Boylum Al Yazmalım", "Süt Kardeşler", "Tosun Paşa",
-            "Züğürt Ağa", "Arabesk", "Muhsin Bey", "Ağır Roman", "Eylül",
-            
-            // Komedi
-            "Vizontele", "Vizontele Tuuba", "Recep İvedik", "Recep İvedik 2", "Recep İvedik 3",
-            "Gora", "A.R.O.G", "Düğün Dernek", "Düğün Dernek 2", "Organize İşler",
-            "Propaganda", "Hokkabaz", "Neredesin Firuze",
-            
-            // Drama
-            "Babam ve Oğlum", "Mucize", "Kış Uykusu", "Mustang", "Ayla",
-            "7. Koğuştaki Mucize", "Müslüm", "Cep Herkülü: Naim Süleymanoğlu", "Dilberay",
-            "Bergen", "Kırmızı Oda", "Miracle in Cell No. 7",
-            
-            // Dizi-Film
-            "Ezel", "Kurtlar Vadisi", "Behzat Ç", "Arka Sokaklar", "Leyla ile Mecnun"
-        ];
+        // Film veritabanı - kategorilere göre
+        const filmCategories = {
+            "Dizi-Film": [
+                "Ezel", "Kurtlar Vadisi", "Behzat Ç", "Arka Sokaklar", "Leyla ile Mecnun",
+                "Muhteşem Yüzyıl", "Çukur", "Kuzey Güney", "Aşk-ı Memnu", "İçerde"
+            ],
+            "Komedi": [
+                "Hababam Sınıfı", "Süt Kardeşler", "Tosun Paşa", "Vizontele", "Vizontele Tuuba",
+                "Recep İvedik", "Recep İvedik 2", "Gora", "A.R.O.G", "Düğün Dernek",
+                "Organize İşler", "Propaganda", "Hokkabaz", "Neredesin Firuze"
+            ],
+            "Drama": [
+                "Babam ve Oğlum", "Mucize", "Kış Uykusu", "Mustang", "Ayla",
+                "7. Koğuştaki Mucize", "Müslüm", "Cep Herkülü: Naim Süleymanoğlu", "Dilberay",
+                "Bergen", "Kırmızı Oda", "Miracle in Cell No. 7", "Eşkıya", "Selvi Boylum Al Yazmalım"
+            ],
+            "Klasik": [
+                "Eşkıya", "Selvi Boylum Al Yazmalım", "Züğürt Ağa", "Arabesk", "Muhsin Bey",
+                "Ağır Roman", "Eylül", "Süt Kardeşler", "Tosun Paşa", "Hababam Sınıfı"
+            ]
+        };
 
-        // Pozitif kişilik özellikleri
-        const positiveTraits = [
-            "🎀 Cesur ve maceraperest bir kişiliğe sahipsiniz!",
-            "✨ Yaratıcı zekanız ve hayal gücünüz oldukça gelişmiş!",
-            "🌷 Duygusal derinliğiniz ve empati yeteneğiniz mükemmel!",
-            "🎯 Stratejik düşünme ve analiz yeteneğiniz çok güçlü!",
-            "🎪 Mizah anlayışınız ve pozitif enerjiniz etkileyici!",
-            "🌸 İnsan ilişkilerinde usta ve sosyal zekanız yüksek!",
-            "💎 Liderlik vasıflarınız ve kararlılığınız dikkat çekici!",
-            "🎨 Sanatsal bakış açınız ve estetik anlayışınız harika!",
-            "📚 Entelektüel birikiminiz ve merak duygunuz takdire şayan!",
-            "🌟 Güçlü karakteriniz ve dayanıklılığınız örnek alınası!",
-            "🌈 Optimist bakış açınız ve umut dolu yaklaşımınız bulaşıcı!",
-            "🎭 Derin duygusal zekanız ve insan tanıma yeteneğiniz müthiş!",
-            "⚡ Enerjiniz ve dinamik kişiliğiniz çevrenize ilham veriyor!",
-            "🦋 Bilgelik ve sağduyu dolu bir kişiliğe sahipsiniz!",
-            "🎠 Renkli kişiliğiniz ve sıra dışı bakış açınız çok özel!",
-            "🔮 Sadakatiniz ve güvenilirliğiniz en değerli özellikleriniz!",
-            "🎼 Ritim duygunuz ve sanata olan yatkınlığınız olağanüstü!",
-            "🔍 Detaycı gözlem gücünüz ve sezginiz çok keskin!",
-            "🌍 Evrensel bakış açınız ve kültürel birikiminiz etkileyici!",
-            "💫 Karizmanız ve etkileyici kişiliğiniz her ortamda fark ediliyor!"
-        ];
+        // Kategori bazlı kişilik analizleri
+        const categoryPersonality = {
+            "Dizi-Film": [
+    "🎭 Sosyal zekanız yüksek ve insan ilişkilerinde usta bir kişiliğe sahipsiniz!",
+    "🔍 Detaycı gözlem gücünüz ve analitik düşünme yeteneğiniz oldukça gelişmiş!",
+    "💫 Karizmanız ve etkileyici kişiliğiniz her ortamda fark ediliyor!",
+    "🎯 Stratejik düşünme ve uzun vadeli planlama konusunda yeteneklisiniz!",
+    "❤️ Empati yeteneğiniz çok güçlü; karakterlerin ve insanların duygularını anında hissedebiliyorsunuz!",
+    "🎨 Hayal gücünüz sınır tanımıyor; olaylara her zaman yaratıcı bir açıdan bakabiliyorsunuz!",
+    "🌍 Farklı dünyalara ve yeni fikirlere açıksınız, bu da sizi inanılmaz derecede yenilikçi yapıyor!",
+    "💡 Bitmek bilmeyen bir merakınız var; her zaman yeni bir şeyler öğrenmenin ve keşfetmenin peşindesiniz!",
+    "💪 Tıpkı bir kahraman gibi, zorluklar karşısında nasıl ayakta durulacağını ve çözüm bulunacağını çok iyi biliyorsunuz!",
+    "🎙️ Olayları bir hikaye gibi anlatma yeteneğiniz var, bu da sizi dinlenen ve aranan bir dost yapıyor!"
+],"Komedi": [
+    "🎪 Mizah anlayışınız ve pozitif enerjiniz etrafınızdakileri mutlu ediyor!",
+    "🌈 Optimist bakış açınız ve umut dolu yaklaşımınız bulaşıcı!",
+    "🎠 Renkli kişiliğiniz ve sıra dışı bakış açınız çok özel!",
+    "🤹 Sosyal ortamlarda enerjiniz ve dinamik kişiliğinizle öne çıkıyorsunuz!",
+    "⚡️ İnanılmaz kıvrak bir zekanız var; anında espriler yapıp herkesi güldürebiliyorsunuz!",
+    "😊 En sıradan anlarda bile komik bir detay yakalama yeteneğiniz var!",
+    "🛡️ Zorlukları bile mizahla hafifletebilen güçlü bir karaktere sahipsiniz!",
+    "😂 Kendinizle barışıksınız ve yeri geldiğinde kendinizle dalga geçebilme olgunluğuna sahipsiniz!",
+    "🗣️ Harika bir gözlemcisiniz; insanların komik anlarını yakalayıp bunu eğlenceli bir dille anlatabiliyorsunuz!",
+    "☀️ Varlığınızla en sıkıcı ortamları bile bir anda neşeli bir yere dönüştürme gücünüz var!"
+],
+"Drama": [
+    "🌷 Duygusal derinliğiniz ve empati yeteneğiniz mükemmel!",
+    "🎨 Sanatsal bakış açınız ve estetik anlayışınız harika!",
+    "🦋 Bilgelik ve sağduyu dolu bir kişiliğe sahipsiniz!",
+    "💧 Hassas yapınız ve derin duygusal zekanız insanları anlamanızı sağlıyor!",
+    "🧘 İnsan psikolojisine ve karakterlerin iç dünyasına karşı derin bir ilginiz var!",
+    "🕰️ Hayatın karmaşıklığını ve farklı yönlerini anlama konusunda olgun bir bakış açısına sahipsiniz.",
+    "🔍 Olayların sadece yüzeyini değil, altındaki derin anlamları da görebiliyorsunuz.",
+    "🛡️ Başkalarının duygusal yüklerini anlayabilen ve onlara destek olabilen güçlü bir omzunuz var.",
+    "🧠 İlişkilerdeki karmaşık dinamikleri çözme ve analiz etme konusunda yeteneklisiniz.",
+    "⚖️ Hayattaki zor kararları ve ahlaki ikilemleri sorgulamaktan çekinmeyen derin bir düşünürsünüz."
+],
+"Klasik": [
+    "📚 Entelektüel birikiminiz ve kültürel derinliğiniz takdire şayan!",
+    "🎼 Geleneksel değerlere bağlılığınız ve sadakatiniz en değerli özellikleriniz!",
+    "🕰️ Tarih bilinciniz ve geçmişten ders çıkarma yeteneğiniz güçlü!",
+    "🌟 Güçlü karakteriniz ve dayanıklılığınız örnek alınası!",
+    "🏛️ Geçici trendler yerine, zamansız olanın ve kalıcılığın değerini bilen bir zevkiniz var.",
+    "🎻 Detaylara verdiğiniz önem ve rafine zevkleriniz sizi diğerlerinden ayırıyor.",
+    "🧠 Hızlı tüketim yerine, üzerine düşünmeyi gerektiren derinlikli konulara karşı özel bir ilginiz var.",
+    "📜 Olayların kök nedenlerini ve felsefi temellerini anlama konusunda doğuştan bir yeteneğe sahipsiniz.",
+    "⏳ Yavaş ilerleyen ama derinleşen hikayeleri takdir edebilen sabırlı ve olgun bir yanınız var.",
+    "🕊️ Düşüncelerinizde ve tarzınızda her zaman bir zarafet ve asalet göze çarpıyor."
+]
+
+
+        };
 
         // Oyun durumu
         let state = {
             currentQuestion: 0,
             totalQuestions: 5,
-            filmScores: {},
+            categoryScores: {
+                "Dizi-Film": 0,
+                "Komedi": 0,
+                "Drama": 0,
+                "Klasik": 0
+            },
             passCount: 0,
-            currentFilms: []
+            currentFilms: [],
+            currentCategories: [],
+            userName: ""
         };
 
         // DOM elementleri
-        const startScreen = document.getElementById('start-screen');
+        const nameScreen = document.getElementById('name-screen');
         const questionScreen = document.getElementById('question-screen');
         const resultScreen = document.getElementById('result-screen');
-        const startBtn = document.getElementById('start-btn');
+        const userNameInput = document.getElementById('user-name');
+        const nameSubmitBtn = document.getElementById('name-submit-btn');
         const restartBtn = document.getElementById('restart-btn');
         const questionCounter = document.getElementById('question-counter');
         const questionText = document.getElementById('question-text');
         const film1Text = document.getElementById('film1-text');
         const film2Text = document.getElementById('film2-text');
+        const film3Text = document.getElementById('film3-text');
+        const film4Text = document.getElementById('film4-text');
+        const category1Text = document.getElementById('category1-text');
+        const category2Text = document.getElementById('category2-text');
+        const category3Text = document.getElementById('category3-text');
+        const category4Text = document.getElementById('category4-text');
         const progressBar = document.getElementById('progress-bar');
         const optionBtns = document.querySelectorAll('.option-btn');
+        const userNameGreeting = document.getElementById('user-name-greeting');
+        const userNamePersonality = document.getElementById('user-name-personality');
+        const userNameCategories = document.getElementById('user-name-categories');
 
-        // Film skorlarını sıfırla
+        // Skorları sıfırla
         function resetScores() {
-            state.filmScores = {};
-            films.forEach(film => {
-                state.filmScores[film] = 0;
-            });
+            state.categoryScores = {
+                "Dizi-Film": 0,
+                "Komedi": 0,
+                "Drama": 0,
+                "Klasik": 0
+            };
             state.passCount = 0;
             state.currentQuestion = 0;
         }
 
-        // Rastgele film seç
-        function getRandomFilms() {
-            let film1, film2;
-            do {
-                film1 = films[Math.floor(Math.random() * films.length)];
-                film2 = films[Math.floor(Math.random() * films.length)];
-            } while (film1 === film2);
+        // Kullanıcı adını kontrol et
+        function validateUserName() {
+            const name = userNameInput.value.trim();
+            if (name === '') {
+                alert('Lütfen isminizi girin!');
+                return false;
+            }
+            if (name.length < 2) {
+                alert('İsminiz en az 2 karakter olmalıdır!');
+                return false;
+            }
+            state.userName = name;
+            return true;
+        }
+
+        // Kategoriden rastgele film seç
+        function getRandomFilmFromCategory(category) {
+            const films = filmCategories[category];
+            return films[Math.floor(Math.random() * films.length)];
+        }
+
+        // Soru için film seç
+        function getFilmsForQuestion() {
+            const categories = Object.keys(filmCategories);
             
-            return [film1, film2];
+            if (state.currentQuestion === 0) {
+                // İlk soru için özel - Dizi-Film kategorisinden Ezel ve Kurtlar Vadisi
+                const otherCategories = categories.filter(cat => cat !== "Dizi-Film");
+                const randomCategory1 = otherCategories[Math.floor(Math.random() * otherCategories.length)];
+                const randomCategory2 = otherCategories[Math.floor(Math.random() * otherCategories.length)];
+                
+                return {
+                    films: ["Ezel", "Kurtlar Vadisi", 
+                           getRandomFilmFromCategory(randomCategory1), 
+                           getRandomFilmFromCategory(randomCategory2)],
+                    categories: ["Dizi-Film", "Dizi-Film", randomCategory1, randomCategory2]
+                };
+            } else {
+                // Diğer sorular için her kategoriden bir film
+                const shuffledCategories = [...categories].sort(() => 0.5 - Math.random());
+                
+                return {
+                    films: [
+                        getRandomFilmFromCategory(shuffledCategories[0]),
+                        getRandomFilmFromCategory(shuffledCategories[1]),
+                        getRandomFilmFromCategory(shuffledCategories[2]),
+                        getRandomFilmFromCategory(shuffledCategories[3])
+                    ],
+                    categories: shuffledCategories
+                };
+            }
         }
 
         // Soruyu göster
         function showQuestion() {
-            state.currentFilms = getRandomFilms();
+            const { films, categories } = getFilmsForQuestion();
+            state.currentFilms = films;
+            state.currentCategories = categories;
             
             questionCounter.textContent = `Soru ${state.currentQuestion + 1}/${state.totalQuestions}`;
-            questionText.textContent = "Hangisini daha çok seviyorsun?";
+            questionText.textContent = `${state.userName}, hangisini daha çok seviyorsun?`;
+            
             film1Text.textContent = state.currentFilms[0];
             film2Text.textContent = state.currentFilms[1];
+            film3Text.textContent = state.currentFilms[2];
+            film4Text.textContent = state.currentFilms[3];
+            
+            category1Text.textContent = state.currentCategories[0];
+            category2Text.textContent = state.currentCategories[1];
+            category3Text.textContent = state.currentCategories[2];
+            category4Text.textContent = state.currentCategories[3];
             
             const progress = ((state.currentQuestion) / state.totalQuestions) * 100;
             progressBar.style.width = `${progress}%`;
@@ -493,16 +665,14 @@
 
         // Cevap işleme
         function handleAnswer(choice) {
-            if (choice === '1') {
-                
-                state.filmScores[state.currentFilms[0]]++;
-            } else if (choice === '2') {
-                
-                state.filmScores[state.currentFilms[1]]++;
-            } else if (choice === '3') {
+            if (choice !== 'pass') {
+                const choiceIndex = parseInt(choice) - 1;
+                const selectedCategory = state.currentCategories[choiceIndex];
+                state.categoryScores[selectedCategory]++;
+            } else {
                 state.passCount++;
-                
             }
+            
             state.currentQuestion++;
 
             if (state.currentQuestion < state.totalQuestions) {
@@ -512,32 +682,56 @@
             }
         }
 
+        // Kişilik analizi oluştur
+        function generatePersonalityAnalysis() {
+            // En yüksek puanlı kategorileri bul
+            const sortedCategories = Object.entries(state.categoryScores)
+                .sort((a, b) => b[1] - a[1])
+                .filter(([_, score]) => score > 0);
+            
+            if (sortedCategories.length === 0) {
+                return `${state.userName}, film tercihlerinizden kişilik analizi yapmak için yeterli veri bulunamadı.`;
+            }
+            
+            const topCategory = sortedCategories[0][0];
+            const topCategoryScore = sortedCategories[0][1];
+            
+            // Rastgele bir kişilik analizi seç
+            const personalityOptions = categoryPersonality[topCategory];
+            const randomPersonality = personalityOptions[Math.floor(Math.random() * personalityOptions.length)];
+            
+            return randomPersonality;
+        }
+
         // Sonuçları göster
         function showResults() {
-            // En yüksek puanlı filmleri bul
-            const topFilms = Object.entries(state.filmScores)
-                .filter(([_, score]) => score > 0)
+            // Kullanıcı adını sonuç ekranına yerleştir
+            userNameGreeting.textContent = state.userName;
+            userNamePersonality.textContent = state.userName;
+            userNameCategories.textContent = state.userName;
+
+            // Kategori puanlarını sırala
+            const sortedCategories = Object.entries(state.categoryScores)
                 .sort((a, b) => b[1] - a[1])
-                .slice(0, 5);
+                .filter(([_, score]) => score > 0);
 
             // İstatistikleri güncelle
             document.getElementById('answered-count').textContent = state.totalQuestions - state.passCount;
             document.getElementById('pass-count').textContent = state.passCount;
-            document.getElementById('total-score').textContent = topFilms.reduce((sum, [_, score]) => sum + score, 0);
+            document.getElementById('total-score').textContent = sortedCategories.reduce((sum, [_, score]) => sum + score, 0);
 
             // Kişilik analizi
-            const randomTrait = positiveTraits[Math.floor(Math.random() * positiveTraits.length)];
-            document.getElementById('personality-text').textContent = randomTrait;
+            document.getElementById('personality-text').textContent = generatePersonalityAnalysis();
 
-            // Film sonuçlarını göster
+            // Kategori sonuçlarını göster
             const resultsGrid = document.getElementById('results-grid');
             resultsGrid.innerHTML = '';
             
-            topFilms.forEach(([film, score], index) => {
+            sortedCategories.forEach(([category, score], index) => {
                 const resultCard = document.createElement('div');
                 resultCard.className = `result-card ${index === 0 ? 'top' : ''}`;
                 resultCard.innerHTML = `
-                    <h3>${film}</h3>
+                    <h3>${category}</h3>
                     <div class="votes">${score} oy</div>
                 `;
                 resultsGrid.appendChild(resultCard);
@@ -545,22 +739,26 @@
 
             // Özel notlar
             const specialNotes = document.getElementById('special-notes');
-            let notesHTML = '<h3>🎀 Özel Notlar</h3>';
+            let notesHTML = `<h3>🎀 ${state.userName}'nin Özel Notları</h3>`;
             
-            if (topFilms.some(([film]) => film === 'Ezel')) {
-                notesHTML += '<p>• "Ezel" seçiminizle; stratejik zekanız ve karmaşık konulara hakimiyetiniz dikkat çekici!</p>';
+            if (state.categoryScores["Dizi-Film"] > 0) {
+                notesHTML += `<p>• ${state.userName}, Dizi-Film tercihleriniz; sosyal zekanızın ve analitik düşünme yeteneğinizin gelişmiş olduğunu gösteriyor!</p>`;
             }
             
-            if (topFilms.some(([film]) => film === 'Hababam Sınıfı')) {
-                notesHTML += '<p>• "Hababam Sınıfı" tercihiniz; eğlenceli ve arkadaş canlısı yapınızı gösteriyor!</p>';
+            if (state.categoryScores["Komedi"] > 0) {
+                notesHTML += `<p>• ${state.userName}, Komedi filmleri seçiminiz; pozitif enerjinizin ve mizah anlayışınızın güçlü olduğunu işaret ediyor!</p>`;
             }
             
-            if (topFilms.some(([film]) => film === 'Babam ve Oğlum')) {
-                notesHTML += '<p>• "Babam ve Oğlum" seçiminiz; aile değerlerine verdiğiniz önemi vurguluyor!</p>';
+            if (state.categoryScores["Drama"] > 0) {
+                notesHTML += `<p>• ${state.userName}, Drama filmleri tercihiniz; duygusal derinliğinizin ve empati yeteneğinizin gelişmiş olduğunu gösteriyor!</p>`;
+            }
+            
+            if (state.categoryScores["Klasik"] > 0) {
+                notesHTML += `<p>• ${state.userName}, Klasik film seçimleriniz; entelektüel birikiminizin ve kültürel derinliğinizin yüksek olduğunu belirtiyor!</p>`;
             }
 
             if (state.passCount > 0) {
-                notesHTML += `<p>• ${state.passCount} kez pas geçmeniz, seçici ve dürüst bir kişiliğe sahip olduğunuzu gösteriyor!</p>`;
+                notesHTML += `<p>• ${state.userName}, ${state.passCount} kez pas geçmeniz, seçici ve dürüst bir kişiliğe sahip olduğunuzu gösteriyor!</p>`;
             }
 
             specialNotes.innerHTML = notesHTML;
@@ -574,15 +772,30 @@
         function restartTest() {
             resetScores();
             resultScreen.classList.remove('active');
-            startScreen.classList.add('active');
+            nameScreen.classList.add('active');
+            userNameInput.value = '';
+            userNameInput.focus();
         }
 
         // Event listeners
-        startBtn.addEventListener('click', () => {
-            resetScores();
-            startScreen.classList.remove('active');
-            questionScreen.classList.add('active');
-            showQuestion();
+        nameSubmitBtn.addEventListener('click', () => {
+            if (validateUserName()) {
+                resetScores();
+                nameScreen.classList.remove('active');
+                questionScreen.classList.add('active');
+                showQuestion();
+            }
+        });
+
+        userNameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                if (validateUserName()) {
+                    resetScores();
+                    nameScreen.classList.remove('active');
+                    questionScreen.classList.add('active');
+                    showQuestion();
+                }
+            }
         });
 
         restartBtn.addEventListener('click', restartTest);
@@ -592,6 +805,11 @@
                 const choice = e.currentTarget.getAttribute('data-choice');
                 handleAnswer(choice);
             });
+        });
+
+        // Sayfa yüklendiğinde input'a odaklan
+        window.addEventListener('load', () => {
+            userNameInput.focus();
         });
 
         // Sayfa yüklendiğinde skorları sıfırla
